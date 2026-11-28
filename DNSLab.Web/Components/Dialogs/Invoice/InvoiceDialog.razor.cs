@@ -2,6 +2,7 @@
 using DNSLab.Web.API.Billing.DTOs;
 using DNSLab.Web.API.Common.Result;
 using DNSLab.Web.API.Coupon;
+using DNSLab.Web.API.ReverseProxy;
 using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Wallet;
 using DNSLab.Web.API.Wallet.DTOs;
@@ -17,7 +18,7 @@ partial class InvoiceDialog
 {
     [Inject] public IWalletApiClient WalletApiClient { get; set; }
     [Inject] public ISubscriptionApiClient SubscriptionApiClient { get; set; }
-    [Inject] public IReverseProxyTrafficRepository _ReverseProxyTrafficRepository { get; set; }
+    [Inject] public IReverseProxyTrafficApiClient ReverseProxyTrafficApiClient { get; set; }
     [Inject] public ICouponApiClient CouponApiClient { get; set; }
     [Inject] public ISnackbar Snackbar { get; set; }
     [Inject] public NavigationManager _NavigationManager { get; set; }
@@ -82,18 +83,14 @@ partial class InvoiceDialog
         {
             case InvoiceTypeEnum.Subscription:
                 response = await SubscriptionApiClient.PurchaseSubscribeAsync(
-                    new PurchaseSubscriptionRequest(PlanId!.Value, DiscountId.Value, _UseWallet, _CouponCode));
+                    new PurchaseSubscriptionRequest(PlanId!.Value, DiscountId!.Value, _UseWallet, _CouponCode));
                 break;
             case InvoiceTypeEnum.Topup:
                 response = await WalletApiClient.TopupAsync(new PurchaseTopupRequest(TopupAmount!.Value));
                 break;
             case InvoiceTypeEnum.AdditionalTraffic:
-                InvoiceResponseDTO dd = await _ReverseProxyTrafficRepository.PurchaseAdditionalTraffic(new PurchaseAdditionalTrafficDTO
-                {
-                    CouponCode = _CouponCode,
-                    Traffic = Traffic!.Value,
-                    UseWallet = _UseWallet,
-                });
+                response = await ReverseProxyTrafficApiClient.PurchaseAdditionalTrafficAsync(
+                    new PurchaseAdditionalTrafficRequest(Traffic!.Value, _UseWallet, _CouponCode));
                 break;
         }
 

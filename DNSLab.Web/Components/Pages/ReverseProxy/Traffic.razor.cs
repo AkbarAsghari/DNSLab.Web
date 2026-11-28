@@ -1,4 +1,6 @@
 ﻿using DNSLab.Shared.DTOs.ReverseProxy;
+using DNSLab.Web.API.ReverseProxy;
+using DNSLab.Web.API.ReverseProxy.DTOs;
 using DNSLab.Web.Components.Dialogs.ReverseProxy;
 using DNSLab.Web.Components.Dialogs.Wallet;
 using DNSLab.Web.Interfaces.Repositories;
@@ -10,14 +12,19 @@ namespace DNSLab.Web.Components.Pages.ReverseProxy;
 
 partial class Traffic
 {
-    [Inject] IReverseProxyTrafficRepository _ReverseProxyTrafficRepository { get; set; }
+    [Inject] IReverseProxyTrafficApiClient ReverseProxyTrafficApiClient { get; set; }
     [Inject] IDialogService _DialogService { get; set; }
 
-    IEnumerable<ReverseProxyTrafficDTO>? _Traffics { get; set; }
+    List<ReverseProxyTrafficResponse>? _Traffics { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _Traffics = await _ReverseProxyTrafficRepository.GetCurrentTraffics();
+        var response = await ReverseProxyTrafficApiClient.GetCurrentTrafficsAsync();
+
+        if (response.IsSuccess)
+        {
+            _Traffics = response.Value!;
+        }
     }
 
     async Task RechargeTraffic()

@@ -7,7 +7,7 @@ namespace DNSLab.Web.API.ReverseProxy;
 
 public class ReverseProxyTrafficApiClient(IApiClient apiClient) : IReverseProxyTrafficApiClient
 {
-    const string _Prefix = "api/subscription/";
+    const string _Prefix = "api/reverseproxytraffic/";
 
     public Task<Result<List<ReverseProxyTrafficResponse>>> GetCurrentTrafficsAsync(CancellationToken cancellationToken = default)
     {
@@ -19,7 +19,7 @@ public class ReverseProxyTrafficApiClient(IApiClient apiClient) : IReverseProxyT
 
     public Task<Result<InvoiceCreationResponse>> PurchaseAdditionalTrafficAsync(PurchaseAdditionalTrafficRequest request, CancellationToken cancellationToken = default)
     {
-        return apiClient.GetAsync<PurchaseAdditionalTrafficRequest,InvoiceCreationResponse>(
+        return apiClient.PostAsync<PurchaseAdditionalTrafficRequest,InvoiceCreationResponse>(
             $"{_Prefix}PurchaseAdditionalTraffic",
             request,
             new ApiRequestOptions { RequiresAuthentication = true },

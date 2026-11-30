@@ -94,16 +94,23 @@ partial class InvoiceDialog
                 break;
         }
 
-        if (response is not null && response.IsSuccess)
+        if (response is not null)
         {
-            if (response.Value!.IsComplete)
+            if (response.IsSuccess)
             {
-                Snackbar.Add("پرداخت با موفقیت انجام شد", Severity.Success);
-                _MudDialog.Close();
+                if (response.Value!.IsComplete)
+                {
+                    Snackbar.Add("پرداخت با موفقیت انجام شد", Severity.Success);
+                    _MudDialog.Close();
+                }
+                else
+                {
+                    _NavigationManager.NavigateTo(response.Value!.PaymentUrl!, true);
+                }
             }
             else
             {
-                _NavigationManager.NavigateTo(response.Value!.PaymentUrl!, true);
+                Snackbar.Add(response.Error!.Message, Severity.Warning);
             }
         }
     }

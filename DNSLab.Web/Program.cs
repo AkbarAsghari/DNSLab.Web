@@ -65,6 +65,8 @@ builder.Services.AddScoped<IZoneApiClient, ZoneApiClient>();
 builder.Services.AddScoped<IDNSApiClient, DNSApiClient>();
 builder.Services.AddScoped<IDDNSApiClient, DDNSApiClient>();
 builder.Services.AddScoped<IReverseProxyTrafficApiClient, ReverseProxyTrafficApiClient>();
+builder.Services.AddScoped<IReverseProxyApiClient, ReverseProxyApiClient>();
+
 
 builder.Services.AddHttpContextAccessor();
 

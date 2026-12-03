@@ -31,11 +31,7 @@
             <MudGrid>
                 <MudItem xs="12" md="6" lg="4">
                     <MudTextField T="string" Variant="Variant.Outlined" Text="@profile.Mobile" Label="شماره همراه" ReadOnly AdornmentIcon="@DNSLabIcons.Edit" OnAdornmentClick="EditMobile" Adornment="@(profile.IsMobileApproved ? Adornment.None : Adornment.End)" />
-                    @if (profile.IsMobileApproved)
-                    {
-                        <MudText Typo="Typo.body2">شماره همراه تایید شده است.</MudText>
-                    }
-                    else
+                    @if (!profile.IsMobileApproved)
                     {
                         <MudText Typo="Typo.body2" Color="Color.Warning">
                             شماره همراه تایید نشده است.
@@ -45,25 +41,6 @@
                 </MudItem>
                 <MudItem xs="12" md="6" lg="4">
                     <MudTextField T="string" Variant="Variant.Outlined" Text="@profile.Email" Label="آدرس ایمیل" ReadOnly AdornmentIcon="@DNSLabIcons.Edit" OnAdornmentClick="EditEmail" Adornment="@(profile.IsEmailApproved ? Adornment.None : Adornment.End)" />
-                    @if (profile.IsEmailApproved)
-                    {
-                        <MudText Typo="Typo.body2">آدرس ایمیل تایید شده است.</MudText>
-                    }
-                    else
-                    {
-                        <MudText Typo="Typo.body2" Color="Color.Warning">
-                            آدرس ایمیل تایید نشده است.
-                            @if (_IsConfirmEmailLinkResend)
-                            {
-                                <MudText Color="Color.Success" Typo="Typo.body2">لینک تایید ایمیل ارسال شد</MudText>
-                                <MudText Typo="Typo.body2">لطفا پوشه Spam نیز بررسی شود</MudText>
-                            }
-                            else
-                            {
-                                <BaseButton Color="Color.Warning" Size="Size.Small" Variant="Variant.Outlined" OnClick="ResendConfirmEmailLink">ارسال مجدد لینک</BaseButton>
-                            }
-                        </MudText>
-                    }
                 </MudItem>
                 <MudItem xs="12" md="6" lg="4">
                     <MudTextField T="string" Variant="Variant.Outlined" Text="@profile.Username" Label="نام کاربری" ReadOnly AdornmentIcon="@DNSLabIcons.Edit" OnAdornmentClick="EditUsername" Adornment="Adornment.End" />

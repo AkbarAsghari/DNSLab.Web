@@ -10,7 +10,4 @@ public interface IReverseProxyApiClient
 
     Task<Result<string>> RevokeClientTokenAsync(
         CancellationToken cancellationToken = default);
-
-    Task<Result<List<ReverseProxyTunnelResponse>>> GetActiveTunnelsAsync(
-        CancellationToken cancellationToken = default);
 }

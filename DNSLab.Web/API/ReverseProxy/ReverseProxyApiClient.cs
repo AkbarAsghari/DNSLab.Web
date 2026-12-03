@@ -8,14 +8,6 @@ public class ReverseProxyApiClient(IApiClient apiClient) : IReverseProxyApiClien
 {
     const string _Prefix = "api/reverseproxy/";
 
-    public Task<Result<List<ReverseProxyTunnelResponse>>> GetActiveTunnelsAsync(CancellationToken cancellationToken = default)
-    {
-        return apiClient.GetAsync<List<ReverseProxyTunnelResponse>>(
-            $"{_Prefix}GetActiveTunnels",
-            new ApiRequestOptions { RequiresAuthentication = true },
-            cancellationToken);
-    }
-
     public Task<Result<string>> GetClientTokenAsync(CancellationToken cancellationToken = default)
     {
         return apiClient.GetAsync<string>(
@@ -26,7 +18,7 @@ public class ReverseProxyApiClient(IApiClient apiClient) : IReverseProxyApiClien
 
     public Task<Result<string>> RevokeClientTokenAsync(CancellationToken cancellationToken = default)
     {
-        return apiClient.GetAsync<string>(
+        return apiClient.PutAsync<string>(
             $"{_Prefix}RevokeClientToken",
             new ApiRequestOptions { RequiresAuthentication = true },
             cancellationToken);

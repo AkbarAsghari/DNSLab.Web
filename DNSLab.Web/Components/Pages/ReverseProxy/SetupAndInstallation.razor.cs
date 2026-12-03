@@ -1,4 +1,5 @@
 ﻿using DNSLab.Web.API.Profile;
+using DNSLab.Web.API.ReverseProxy;
 using DNSLab.Web.Components.Dialogs;
 using DNSLab.Web.Interfaces.Providers;
 using DNSLab.Web.Interfaces.Repositories;
@@ -11,7 +12,7 @@ namespace DNSLab.Web.Components.Pages.ReverseProxy;
 partial class SetupAndInstallation
 {
     [Inject] AuthenticationStateProvider _AuthenticationStateProvider { get; set; }
-    [Inject] IReverseProxyRepository _ReverseProxyRepository { get; set; }
+    [Inject] IReverseProxyApiClient ReverseProxyApiClient { get; set; }
     [Inject] IProfileApiClient ProfileApiClient { get; set; }
 
     public enum OS
@@ -35,12 +36,19 @@ partial class SetupAndInstallation
         var authState = await _AuthenticationStateProvider.GetAuthenticationStateAsync();
         if (authState.User.Identity != null && authState.User.Identity.IsAuthenticated)
         {
-            _Token = await _ReverseProxyRepository.GetClientToken() ?? String.Empty;
-            var response = await ProfileApiClient.IsMobileApprovedAsync();
+            var response = await ReverseProxyApiClient.GetClientTokenAsync();
             if (response.IsSuccess)
             {
-                _IsMobileApproved = true;
+                _Token = response.Value!;
             }
+            else
+            {
+                _Token = String.Empty;
+            }
+
+            var mobileApproveResponse = await ProfileApiClient.IsMobileApprovedAsync();
+
+            _IsMobileApproved = mobileApproveResponse.IsSuccess;
         }
         else
         {

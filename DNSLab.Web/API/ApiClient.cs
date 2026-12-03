@@ -225,6 +225,18 @@ internal sealed class ApiClient(
             request);
     }
 
+    public Task<Result<TResponse>> PutAsync<TResponse>(
+        string endpoint,
+        ApiRequestOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        return SendAsync<TResponse>(
+           HttpMethod.Put,
+           endpoint,
+           options,
+           cancellationToken);
+    }
+
     public Task<Result<TResponse>> GetAsync<TRequest, TResponse>(
     string endpoint,
     TRequest? request,

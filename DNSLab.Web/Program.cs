@@ -38,7 +38,6 @@ builder.Services.AddScoped<IHttpServiceProvider, HttpServiceProvider>();
 builder.Services.AddScoped<IDNSClientRepository, DNSClientRepository>();
 builder.Services.AddScoped<IStaticRepository, StaticRepository>();
 builder.Services.AddScoped<IToolRepository, ToolRepository>();
-builder.Services.AddScoped<IReverseProxyRepository, ReverseProxyRepository>();
 
 ////////////////API////////////////
 builder.Services.Configure<ApiClientOptions>(

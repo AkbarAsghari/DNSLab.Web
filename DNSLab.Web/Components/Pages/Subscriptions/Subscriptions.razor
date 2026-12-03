@@ -1,5 +1,4 @@
 ﻿@using DNSLab.Web.API.Subscription.DTOs
-@using DNSLab.Web.DTOs.Repositories.Subscription
 @attribute [Route(AllRoutes.MySubscriptions)]
 @attribute [Authorize]
 <SeoProvider Title="اشتراک ها" />
@@ -36,7 +35,7 @@
                 <PropertyColumn Property="x=>x.EndDate.ToLocalTime().ToPersianDateTime()" Title="زمان پایان" />
             </Columns>
             <PagerContent>
-                <MudDataGridPager T="SubscriptionDTO" RowsPerPageString="تعداد ردیف در هر صفحه" InfoFormat="{first_item}-{last_item} از {all_items}" />
+                <MudDataGridPager T="SubscriptionResponse" RowsPerPageString="تعداد ردیف در هر صفحه" InfoFormat="{first_item}-{last_item} از {all_items}" />
             </PagerContent>
         </MudDataGrid>
     </MudCardContent>

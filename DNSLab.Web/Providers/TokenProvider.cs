@@ -16,7 +16,7 @@ namespace DNSLab.Web.Providers
         {
             try
             {
-                var model = await _LocalStorage.GetAsync<AuthUserDTO>(TokenKey);
+                var model = await _LocalStorage.GetAsync<AuthenticateResponse>(TokenKey);
                 if (model.Success)
                 {
                     if (!String.IsNullOrEmpty(model.Value!.Token))

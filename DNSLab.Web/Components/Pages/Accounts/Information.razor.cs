@@ -133,18 +133,19 @@ partial class Information
         _EditPasswordDialogVisible = true;
     }
     MudForm _EditPasswordForm;
-    ChangePasswordDTO _ChangePasswordDTO = new();
+    string _CurrentPassword = string.Empty;
+    string _NewPassword = string.Empty;
     async Task SaveNewPassword()
     {
         await _EditPasswordForm.Validate();
         if (_EditPasswordForm.IsValid)
         {
             var changePasswordResponse = await profileApiClient.UpdatePasswordAsync(
-                new UpdatePasswordRequest(_ChangePasswordDTO.CurrentPassword, _ChangePasswordDTO.NewPassword));
+                new UpdatePasswordRequest(_CurrentPassword, _NewPassword));
 
             if (changePasswordResponse.IsSuccess)
             {
-                _ChangePasswordDTO = new();
+                _CurrentPassword = _NewPassword = string.Empty;
                 _EditPasswordDialogVisible = false;
                 snackbar.Add("رمز عبور شما تغییر یافت", Severity.Success);
             }

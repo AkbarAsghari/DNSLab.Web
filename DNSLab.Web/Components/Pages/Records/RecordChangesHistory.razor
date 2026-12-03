@@ -1,8 +1,5 @@
 ﻿@using DNSLab.Web.API.DNS.DTOs
-@using DNSLab.Web.API.DNS.DTOs.Common
 @using DNSLab.Web.API.DNS.Enums
-@using DNSLab.Web.DTOs.Repositories.Record
-@using DNSLab.Web.Enums
 @attribute [Route(AllRoutes.RecordsHistory)]
 @attribute [Authorize]
 <SeoProvider Title="تاریخچه تغییرات رکورد های دامنه" />
@@ -109,7 +106,7 @@
                     </PropertyColumn>
                 </Columns>
                 <PagerContent>
-                    <MudDataGridPager T="RecordChangeDTO" RowsPerPageString="تعداد ردیف در هر صفحه" InfoFormat="{first_item}-{last_item} از {all_items}" />
+                    <MudDataGridPager T="RecordChangeResponse" RowsPerPageString="تعداد ردیف در هر صفحه" InfoFormat="{first_item}-{last_item} از {all_items}" />
                 </PagerContent>
             </MudDataGrid>
         }

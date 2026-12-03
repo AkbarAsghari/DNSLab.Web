@@ -23,14 +23,15 @@ partial class LoginWithPassword
             snackbar.Add("برای ادامه ابتدا باید وارد شوید", Severity.Info);
     }
 
-    AuthenticateDTO _AuthenticateDTO = new();
+    string _Identifier = string.Empty;
+    string _Password = string.Empty;
 
     public async Task Authenticate()
     {
         var response = await authenticationApiClient.AuthenticateAsync(
             new AuthenticateRequest(
-                _AuthenticateDTO.MobileOrEmailOrUsername,
-                _AuthenticateDTO.Password));
+                _Identifier,
+                _Password));
 
         if (response.IsSuccess)
         {

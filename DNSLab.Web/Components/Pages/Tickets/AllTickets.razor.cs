@@ -2,10 +2,7 @@
 using DNSLab.Web.API.Ticket;
 using DNSLab.Web.API.Ticket.DTOs;
 using DNSLab.Web.API.Ticket.Enums;
-using DNSLab.Web.DTOs.Repositories.Ticket;
-using DNSLab.Web.Enums;
 using Microsoft.AspNetCore.Components;
-using MudBlazor;
 
 namespace DNSLab.Web.Components.Pages.Tickets;
 

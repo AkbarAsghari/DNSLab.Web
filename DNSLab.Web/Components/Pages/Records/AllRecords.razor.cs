@@ -4,7 +4,6 @@ using DNSLab.Web.API.Zone;
 using DNSLab.Web.API.Zone.DTOs;
 using DNSLab.Web.Components.Dialogs;
 using DNSLab.Web.Components.Dialogs.Record;
-using DNSLab.Web.DTOs.Repositories.Record;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Records;

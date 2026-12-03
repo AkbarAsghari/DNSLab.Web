@@ -1,8 +1,6 @@
 ﻿using DNSLab.Web.Components.Dialogs.Record;
 using DNSLab.Web.Components.Dialogs;
-using DNSLab.Web.DTOs.Repositories.Record;
 using Microsoft.AspNetCore.Components;
-using DNSLab.Web.DTOs.Repositories.Zone;
 using Microsoft.JSInterop;
 using DNSLab.Web.API.DNS.DDNS;
 using DNSLab.Web.API.DNS;

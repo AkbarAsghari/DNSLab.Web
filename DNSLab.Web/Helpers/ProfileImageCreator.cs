@@ -1,6 +1,6 @@
 ﻿using Jdenticon;
 
-namespace DNSLab.Web.Utilities
+namespace DNSLab.Web.Helpers
 {
     public class ProfileImageCreator
     {

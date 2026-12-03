@@ -1,5 +1,4 @@
-﻿using DNSLab.Application.Coupon.DTOs;
-using DNSLab.Web.API.Abstractions;
+﻿using DNSLab.Web.API.Abstractions;
 using DNSLab.Web.API.Billing.DTOs;
 using DNSLab.Web.API.Common.Pagination;
 using DNSLab.Web.API.Common.Result;

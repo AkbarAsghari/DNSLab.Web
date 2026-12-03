@@ -1,5 +1,5 @@
-﻿using DNSLab.Application.Coupon.DTOs;
-using DNSLab.Web.API.Common.Result;
+﻿using DNSLab.Web.API.Common.Result;
+using DNSLab.Web.API.Coupon.DTOs;
 
 namespace DNSLab.Web.API.Coupon;
 

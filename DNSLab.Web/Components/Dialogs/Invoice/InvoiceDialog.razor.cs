@@ -1,8 +1,8 @@
-﻿using DNSLab.Application.Coupon.DTOs;
-using DNSLab.Web.API.Billing.DTOs;
+﻿using DNSLab.Web.API.Billing.DTOs;
 using DNSLab.Web.API.Billing.Enums;
 using DNSLab.Web.API.Common.Result;
 using DNSLab.Web.API.Coupon;
+using DNSLab.Web.API.Coupon.DTOs;
 using DNSLab.Web.API.ReverseProxy;
 using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Wallet;

@@ -1,12 +1,12 @@
 ﻿using DNSLab.Application.Coupon.DTOs;
 using DNSLab.Web.API.Billing.DTOs;
+using DNSLab.Web.API.Billing.Enums;
 using DNSLab.Web.API.Common.Result;
 using DNSLab.Web.API.Coupon;
 using DNSLab.Web.API.ReverseProxy;
 using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Wallet;
 using DNSLab.Web.API.Wallet.DTOs;
-using DNSLab.Web.Enums;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.Invoice;
@@ -20,7 +20,7 @@ partial class InvoiceDialog
     [Inject] public ISnackbar Snackbar { get; set; }
     [Inject] public NavigationManager _NavigationManager { get; set; }
 
-    [Parameter] public InvoiceTypeEnum InvoiceType { get; set; }
+    [Parameter] public InvoiceType InvoiceType { get; set; }
 
     [Parameter] public int Amount { get; set; }
 
@@ -38,7 +38,7 @@ partial class InvoiceDialog
     WalletResponse _MyWallet { get; set; }
     protected override async Task OnInitializedAsync()
     {
-        if (InvoiceType == InvoiceTypeEnum.Topup)
+        if (InvoiceType == InvoiceType.WalletCharge)
         {
             await Purchass();
         }
@@ -78,14 +78,14 @@ partial class InvoiceDialog
 
         switch (InvoiceType)
         {
-            case InvoiceTypeEnum.Subscription:
+            case InvoiceType.SubscriptionPurchase:
                 response = await SubscriptionApiClient.PurchaseSubscribeAsync(
                     new PurchaseSubscriptionRequest(PlanId!.Value, DiscountId!.Value, _UseWallet, _CouponCode));
                 break;
-            case InvoiceTypeEnum.Topup:
+            case InvoiceType.WalletCharge:
                 response = await WalletApiClient.TopupAsync(new PurchaseTopupRequest(TopupAmount!.Value));
                 break;
-            case InvoiceTypeEnum.AdditionalTraffic:
+            case InvoiceType.AdditionalTraffic:
                 response = await ReverseProxyTrafficApiClient.PurchaseAdditionalTrafficAsync(
                     new PurchaseAdditionalTrafficRequest(Traffic!.Value, _UseWallet, _CouponCode));
                 break;

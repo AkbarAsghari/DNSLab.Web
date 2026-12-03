@@ -1,7 +1,8 @@
-﻿@using DNSLab.Web.Enums
+﻿@using DNSLab.Web.API.Billing.Enums
+
 <MudDialog ContentClass="py-2">
     <DialogContent>
-        @if (InvoiceType != InvoiceTypeEnum.Topup)
+        @if (InvoiceType != InvoiceType.WalletCharge)
         {
             <MudStack Row AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                 <MudText>مبلغ صورتحساب</MudText>

@@ -1,4 +1,5 @@
-﻿using DNSLab.Web.API.Subscription;
+﻿using DNSLab.Web.API.Billing.Enums;
+using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Subscription.DTOs;
 using DNSLab.Web.Components.Dialogs.Invoice;
 using DNSLab.Web.Helpers;
@@ -66,7 +67,7 @@ partial class Plans
 
             var parameters = new DialogParameters<InvoiceDialog>
             {
-                { x => x.InvoiceType, Enums.InvoiceTypeEnum.Subscription },
+                { x => x.InvoiceType, InvoiceType.SubscriptionPurchase },
                 { x => x.Amount, _SelectedPlanDiscount!.Duration.DurationInMonth * (_SelectedPlan!.BasePrice - (_SelectedPlan.BasePrice * _SelectedPlanDiscount.DiscountRate / 100)) },
                 { x => x.PlanId, _SelectedPlan.Id },
                 { x => x.DiscountId, _SelectedPlanDiscount.Id }

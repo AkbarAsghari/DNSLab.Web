@@ -11,11 +11,9 @@ namespace DNSLab.Web.Providers
         private AuthenticationState Anonymouse =>
             new AuthenticationState(new ClaimsPrincipal());
 
-        private readonly IHttpServiceProvider _ServiceProvider;
         private readonly ITokenProvider _TokenProvider;
-        public JWTAuthenticationStateProvider(ITokenProvider tokenProvider, IHttpServiceProvider serviceProvider)
+        public JWTAuthenticationStateProvider(ITokenProvider tokenProvider)
         {
-            _ServiceProvider = serviceProvider;
             _TokenProvider = tokenProvider;
         }
 
@@ -23,7 +21,6 @@ namespace DNSLab.Web.Providers
         {
             try
             {
-                await _ServiceProvider.CheckTokenAsync();
                 var token = await _TokenProvider.GetTokenAsync();
                 if (!String.IsNullOrEmpty(token))
                 {

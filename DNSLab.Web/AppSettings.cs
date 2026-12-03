@@ -1,4 +1,5 @@
-﻿using DNSLab.Web.Enums;
+﻿using DNSLab.Web.API.DNS.Enums;
+using DNSLab.Web.Enums;
 
 namespace DNSLab.Web.AppSettings;
 
@@ -19,20 +20,20 @@ public sealed class GlobalSettings
 
 public static class DNSSettings
 {
-    public static List<RecordTypeEnum> SupportedRecordForDomain = new List<RecordTypeEnum>
+    public static List<RecordType> SupportedRecordForDomain = new List<RecordType>
     {
-        RecordTypeEnum.A,
-        RecordTypeEnum.AAAA,
-        RecordTypeEnum.CNAME,
-        RecordTypeEnum.TXT,
-        RecordTypeEnum.MX,
+        RecordType.A,
+        RecordType.AAAA,
+        RecordType.CNAME,
+        RecordType.TXT,
+        RecordType.MX,
     };
 
-    public static List<RecordTypeEnum> SupportedRecordForDDNS = new List<RecordTypeEnum>
+    public static List<RecordType> SupportedRecordForDDNS = new List<RecordType>
     {
-        RecordTypeEnum.A,
-        RecordTypeEnum.AAAA,
-        RecordTypeEnum.CNAME,
+        RecordType.A,
+        RecordType.AAAA,
+        RecordType.CNAME,
     };
 }
 

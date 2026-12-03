@@ -1,5 +1,6 @@
 ﻿using DNSLab.Web.API.Billing;
 using DNSLab.Web.API.Billing.DTOs;
+using DNSLab.Web.API.Billing.Enums;
 using DNSLab.Web.Enums;
 using Microsoft.AspNetCore.Components;
 
@@ -38,34 +39,34 @@ partial class CallBack
         {
             switch (Status.Value)
             {
-                case (int)TransactionStatusEnum.PaidConfirmed:
+                case (int)PaymentStatus.PaidVerified:
                     Result = "پرداخت شده - تایید";
                     break;
-                case (int)TransactionStatusEnum.PaidUnverified:
+                case (int)PaymentStatus.PaidNotVerified:
                     Result = "پرداخت شده - تاییدنشده";
                     break;
-                case (int)TransactionStatusEnum.CanceledByUser:
+                case (int)PaymentStatus.CancelledByUser:
                     Result = "لغو شده توسط کاربر";
                     break;
-                case (int)TransactionStatusEnum.TheCardNumberIsInvalid:
+                case (int)PaymentStatus.InvalidCardNumber:
                     Result = "‌شماره کارت نامعتبر می‌باشد";
                     break;
-                case (int)TransactionStatusEnum.TheAccountBalanceIsInsufficient:
+                case (int)PaymentStatus.InsufficientBalance:
                     Result = "‌موجودی حساب کافی نمی‌باشد";
                     break;
-                case (int)TransactionStatusEnum.TheEnteredPasswordIsWrong:
+                case (int)PaymentStatus.InvalidPassword:
                     Result = "رمز واردشده اشتباه می‌باشد";
                     break;
-                case (int)TransactionStatusEnum.TheIssuerOfTheCardIsInvalid:
+                case (int)PaymentStatus.InvalidCardIssuer:
                     Result = "‌صادرکننده‌ی کارت نامعتبر می‌باشد";
                     break;
-                case (int)TransactionStatusEnum.TheCardIsNotAccessible:
+                case (int)PaymentStatus.CardUnavailable:
                     Result = "‌کارت قابل دسترسی نمی‌باشد";
                     break;
-                case (int)TransactionStatusEnum.TheNumberOfRequestsIsOverTheLimit:
-                case (int)TransactionStatusEnum.TheNumberOfOnlinePaymentsPerDayIsMoreThanTheAllowedLimit:
-                case (int)TransactionStatusEnum.TheAmountOfDailyInternetPaymentIsMoreThanTheAllowedLimit:
-                case (int)TransactionStatusEnum.SwitchError:
+                case (int)PaymentStatus.TooManyRequests:
+                case (int)PaymentStatus.DailyOnlinePaymentLimitExceeded:
+                case (int)PaymentStatus.DailyOnlinePaymentAmountExceeded:
+                case (int)PaymentStatus.SwitchError:
                 default:
                     Result = "خطای نامعلوم";
                     break;

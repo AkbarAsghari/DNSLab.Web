@@ -1,4 +1,5 @@
-﻿using DNSLab.Web.Components.Dialogs.Invoice;
+﻿using DNSLab.Web.API.Billing.Enums;
+using DNSLab.Web.Components.Dialogs.Invoice;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.Wallet;
@@ -41,7 +42,7 @@ partial class IncreaseBalanceDialog
 
         var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall };
         var parameters = new DialogParameters<InvoiceDialog>() {
-            { x => x.InvoiceType, Enums.InvoiceTypeEnum.Topup},
+            { x => x.InvoiceType, InvoiceType.WalletCharge},
             { x => x.Amount , _Amount },
             { x => x.TopupAmount, _Amount },
         };

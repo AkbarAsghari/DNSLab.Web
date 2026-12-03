@@ -16,7 +16,6 @@ using DNSLab.Web.API.Tool;
 using DNSLab.Web.API.Wallet;
 using DNSLab.Web.API.Zone;
 using DNSLab.Web.Components;
-using DNSLab.Web.Exceptions;
 using DNSLab.Web.Interfaces.Providers;
 using DNSLab.Web.Middlewares;
 using DNSLab.Web.Providers;
@@ -28,10 +27,6 @@ using OpenTelemetry.Metrics;
 using OpenTelemetry.Resources;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<HttpResponseExceptionHander>();
-builder.Services.AddScoped<IHttpServiceProvider, HttpServiceProvider>();
 
 
 ////////////////API////////////////
@@ -46,6 +41,8 @@ builder.Services.AddHttpClient<IApiClient, ApiClient>((sp, client) =>
     client.BaseAddress = new Uri(options.BaseAddress);
     client.Timeout = TimeSpan.FromSeconds(options.Timeout);
 });
+
+builder.Services.AddHttpClient();
 
 builder.Services.AddScoped<IAuthenticationApiClient, AuthenticationApiClient>();
 builder.Services.AddScoped<IProfileApiClient, ProfileApiClient>();

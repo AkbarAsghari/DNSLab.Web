@@ -1,4 +1,5 @@
-﻿using DNSLab.Web.Components.Dialogs.Invoice;
+﻿using DNSLab.Web.API.Billing.Enums;
+using DNSLab.Web.Components.Dialogs.Invoice;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.ReverseProxy;
@@ -14,7 +15,7 @@ partial class AddonTrafficDialog
     {
         var options = new DialogOptions() { CloseButton = true, FullWidth = true, MaxWidth = MaxWidth.ExtraSmall };
         var parameters = new DialogParameters<InvoiceDialog>() {
-            { x => x.InvoiceType, Enums.InvoiceTypeEnum.AdditionalTraffic},
+            { x => x.InvoiceType, InvoiceType.AdditionalTraffic},
             { x => x.Amount , _Traffic * 50_000 },
             { x => x.Traffic, _Traffic },
         };

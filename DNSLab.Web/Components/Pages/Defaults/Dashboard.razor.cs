@@ -1,6 +1,4 @@
-﻿using DNSLab.Shared.DTOs.ReverseProxy;
-using DNSLab.Web.API.Dashboard;
-using DNSLab.Web.Interfaces.Repositories;
+﻿using DNSLab.Web.API.Dashboard;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Defaults;

@@ -1,11 +1,5 @@
 ﻿using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Subscription.DTOs;
-using DNSLab.Web.DTOs.Repositories.Record;
-using DNSLab.Web.DTOs.Repositories.Shared;
-using DNSLab.Web.DTOs.Repositories.Subscription;
-using DNSLab.Web.DTOs.Repositories.Wallet;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Subscriptions;

@@ -1,7 +1,4 @@
 ﻿using DNSLab.Web.API.ReverseProxy;
-using DNSLab.Web.Enums;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.ReverseProxy;

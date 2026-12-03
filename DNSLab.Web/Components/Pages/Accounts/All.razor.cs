@@ -1,6 +1,5 @@
 ﻿
 using Microsoft.AspNetCore.Components;
-using DNSLab.Web.Interfaces.Repositories;
 using DNSLab.Web.API.Profile;
 using DNSLab.Web.API.Profile.DTOs;
 

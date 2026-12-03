@@ -1,12 +1,7 @@
 ﻿using DNSLab.Web.API.Page;
 using DNSLab.Web.API.Page.DTOs;
 using DNSLab.Web.Components.Dialogs;
-using DNSLab.Web.DTOs.Repositories.Page;
-using DNSLab.Web.DTOs.Repositories.Ticket;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace DNSLab.Web.Components.Pages.Pages;
 

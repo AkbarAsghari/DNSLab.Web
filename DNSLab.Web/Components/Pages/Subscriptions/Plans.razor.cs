@@ -1,15 +1,9 @@
 ﻿using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Subscription.DTOs;
-using DNSLab.Web.Components.Dialogs;
 using DNSLab.Web.Components.Dialogs.Invoice;
-using DNSLab.Web.Components.Pages.ReverseProxy;
-using DNSLab.Web.DTOs.Repositories.Subscription;
 using DNSLab.Web.Helpers;
-using DNSLab.Web.Interfaces.Providers;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
-using MudBlazor;
 
 namespace DNSLab.Web.Components.Pages.Subscriptions;
 

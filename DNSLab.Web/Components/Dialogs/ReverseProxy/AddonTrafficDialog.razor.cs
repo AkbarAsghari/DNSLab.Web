@@ -1,6 +1,4 @@
 ﻿using DNSLab.Web.Components.Dialogs.Invoice;
-using DNSLab.Web.Helpers;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.ReverseProxy;

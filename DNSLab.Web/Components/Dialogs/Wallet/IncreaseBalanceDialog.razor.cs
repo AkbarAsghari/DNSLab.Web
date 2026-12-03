@@ -1,7 +1,4 @@
-﻿using DNSLab.Web.API.Billing;
-using DNSLab.Web.Components.Dialogs.Invoice;
-using DNSLab.Web.Components.Pages.ReverseProxy;
-using DNSLab.Web.Interfaces.Repositories;
+﻿using DNSLab.Web.Components.Dialogs.Invoice;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.Wallet;

@@ -6,10 +6,7 @@ using DNSLab.Web.API.ReverseProxy;
 using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Wallet;
 using DNSLab.Web.API.Wallet.DTOs;
-using DNSLab.Web.DTOs.Repositories.Invoice;
-using DNSLab.Web.DTOs.Repositories.Wallet;
 using DNSLab.Web.Enums;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.Invoice;

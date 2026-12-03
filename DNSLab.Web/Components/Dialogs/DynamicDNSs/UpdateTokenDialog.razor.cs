@@ -2,12 +2,6 @@
 using DNSLab.Web.API.DNS.DDNS;
 using DNSLab.Web.API.DNS.DDNS.DTOs;
 using DNSLab.Web.API.DNS.DTOs.Common;
-using DNSLab.Web.Components.Pages.Records;
-using DNSLab.Web.DTOs.Repositories.DDNS;
-using DNSLab.Web.DTOs.Repositories.Record;
-using DNSLab.Web.DTOs.Repositories.Zone;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.DynamicDNSs;

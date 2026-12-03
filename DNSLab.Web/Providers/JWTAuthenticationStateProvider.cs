@@ -1,10 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
-using System.Net.Http.Headers;
 using System.Security.Claims;
 using System.Text.Json;
 using DNSLab.Web.Interfaces.Providers;
-using DNSLab.Web.Interfaces.Repositories;
 using DNSLab.Web.API.Authentication.DTOs;
 
 namespace DNSLab.Web.Providers

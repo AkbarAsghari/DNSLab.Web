@@ -1,11 +1,7 @@
-﻿using ApexCharts;
-using DNSLab.Web.API.Page;
+﻿using DNSLab.Web.API.Page;
 using DNSLab.Web.API.Page.DTOs;
 using DNSLab.Web.API.Page.Enums;
-using DNSLab.Web.DTOs.Repositories.Page;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
-using System;
 
 namespace DNSLab.Web.Components.Pages.Pages;
 

@@ -1,6 +1,6 @@
 ﻿namespace DNSLab.Web.API.Tool.DTOs;
 
-public sealed record DnsQueryResult
+public sealed record DnsQueryResponse
 {
 
     public string NameServer { get; init; } = string.Empty;

@@ -3,9 +3,6 @@ using DNSLab.Web.API.Common.Pagination;
 using DNSLab.Web.API.Wallet;
 using DNSLab.Web.API.Wallet.DTOs;
 using DNSLab.Web.Components.Dialogs.Wallet;
-using DNSLab.Web.DTOs.Repositories.Shared;
-using DNSLab.Web.DTOs.Repositories.Wallet;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Wallet;

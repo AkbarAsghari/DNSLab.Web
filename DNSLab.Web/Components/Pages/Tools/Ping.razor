@@ -19,9 +19,180 @@
 
         <BaseButton Class="my-2" EndIcon="@DNSLabIcons.Search" Variant="Variant.Filled" Color="Color.Primary" OnClick="CalcPing">بررسی</BaseButton>
 
-        @if (!String.IsNullOrWhiteSpace(_Result))
+        @if (PingResponse is not null)
         {
-            <CodeSnippet Language="powershell" Code="@_Result" />
+            <MudDivider Class="my-4" />
+
+            @* Host Information *@
+            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-4">
+                <MudIcon Icon="@Icons.Material.Filled.NetworkPing" Color="Color.Primary" Size="Size.Large" />
+                <MudText Typo="Typo.h6">نتیجه بررسی پینگ</MudText>
+            </MudStack>
+
+            <MudGrid Class="mb-4">
+                <MudItem xs="12" sm="6">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Host</MudText>
+                        <MudText Typo="Typo.subtitle1" Class="dnslab-ltr">
+                            @PingResponse.Host
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="12" sm="6">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">IP Address</MudText>
+                        <MudText Typo="Typo.subtitle1" Class="dnslab-ltr">
+                            @PingResponse.IpAddress
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+
+            @* Statistics *@
+            <MudGrid Class="mb-4">
+                <MudItem xs="6" sm="3">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Packet Loss</MudText>
+                        <MudText Typo="Typo.h5"
+                                 Color="@(PingResponse.Statistics.PacketLossPercentage > 0 ? Color.Error : Color.Success)">
+                            @PingResponse.Statistics.PacketLossPercentage.ToString("0.##")%
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Packets Received</MudText>
+                        <MudText Typo="Typo.h5" Color="Color.Success">
+                            @PingResponse.Statistics.PacketsReceived
+                            <MudText Typo="Typo.caption" Inline="true">
+                                / @PingResponse.Statistics.PacketsTransmitted
+                            </MudText>
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Average RTT</MudText>
+                        <MudText Typo="Typo.h5" Color="Color.Primary">
+                            @PingResponse.RoundTripTime.AverageMs.ToString("0.##")
+                            <MudText Typo="Typo.caption" Inline="true">ms</MudText>
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudPaper Outlined="true" Class="pa-3 rounded-lg" Elevation="0">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Total Time</MudText>
+                        <MudText Typo="Typo.h5">
+                            @PingResponse.Statistics.TotalTimeMs.ToString("0.##")
+                            <MudText Typo="Typo.caption" Inline="true">ms</MudText>
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+
+            @* Round Trip Time *@
+            <MudText Typo="Typo.subtitle1" Class="mb-2">
+                زمان پاسخ‌دهی (Round Trip Time)
+            </MudText>
+
+            <MudGrid Class="mb-4">
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Minimum</MudText>
+                        <MudText Typo="Typo.body1" Class="dnslab-ltr">
+                            @PingResponse.RoundTripTime.MinMs.ToString("0.##") ms
+                        </MudText>
+                    </MudStack>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Average</MudText>
+                        <MudText Typo="Typo.body1" Class="dnslab-ltr">
+                            @PingResponse.RoundTripTime.AverageMs.ToString("0.##") ms
+                        </MudText>
+                    </MudStack>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Maximum</MudText>
+                        <MudText Typo="Typo.body1" Class="dnslab-ltr">
+                            @PingResponse.RoundTripTime.MaxMs.ToString("0.##") ms
+                        </MudText>
+                    </MudStack>
+                </MudItem>
+
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Jitter (Mdev)</MudText>
+                        <MudText Typo="Typo.body1" Class="dnslab-ltr">
+                            @PingResponse.RoundTripTime.MdevMs.ToString("0.##") ms
+                        </MudText>
+                    </MudStack>
+                </MudItem>
+            </MudGrid>
+
+            @* Packet Details *@
+            <MudDivider Class="my-4" />
+
+            <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-3">
+                <MudText Typo="Typo.subtitle1">جزئیات بسته‌های ارسالی</MudText>
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">
+                    @PingResponse.PacketSize Bytes
+                </MudChip>
+            </MudStack>
+
+            <MudTable Items="PingResponse.Packets"
+                      Dense="true"
+                      Hover="true"
+                      Elevation="0"
+                      Breakpoint="Breakpoint.Sm">
+                <HeaderContent>
+                    <MudTh>Sequence</MudTh>
+                    <MudTh>TTL</MudTh>
+                    <MudTh>Time</MudTh>
+                    <MudTh>Status</MudTh>
+                </HeaderContent>
+
+                <RowTemplate>
+                    <MudTd DataLabel="Sequence">
+                        @context.Sequence
+                    </MudTd>
+
+                    <MudTd DataLabel="TTL">
+                        @context.Ttl
+                    </MudTd>
+
+                    <MudTd DataLabel="Time">
+                        <span class="dnslab-ltr">
+                            @context.TimeMs.ToString("0.##") ms
+                        </span>
+                    </MudTd>
+
+                    <MudTd DataLabel="Status">
+                        <MudChip T="string"
+                                 Size="Size.Small"
+                                 Color="Color.Success"
+                                 Variant="Variant.Text">
+                            <MudIcon Icon="@Icons.Material.Filled.CheckCircle"
+                                     Size="Size.Small"
+                                     Class="me-1" />
+                            Received
+                        </MudChip>
+                    </MudTd>
+                </RowTemplate>
+
+                <NoRecordsContent>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="pa-4">
+                        بسته‌ای دریافت نشده است.
+                    </MudText>
+                </NoRecordsContent>
+            </MudTable>
         }
     </MudCardContent>
 </MudCard>

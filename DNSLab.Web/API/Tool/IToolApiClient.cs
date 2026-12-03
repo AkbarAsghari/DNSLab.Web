@@ -5,7 +5,7 @@ namespace DNSLab.Web.API.Tool;
 
 public interface IToolApiClient
 {
-    Task<Result<DnsQueryResult>> DnsQueryAsync(
+    Task<Result<DnsQueryResponse>> DnsQueryAsync(
         DnsQueryRequest request,
         CancellationToken cancellationToken = default);
 

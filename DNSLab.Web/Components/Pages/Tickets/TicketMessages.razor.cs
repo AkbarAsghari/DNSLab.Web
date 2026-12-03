@@ -1,7 +1,5 @@
 ﻿using DNSLab.Web.API.Ticket;
 using DNSLab.Web.API.Ticket.DTOs;
-using DNSLab.Web.DTOs.Repositories.Ticket;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Tickets;

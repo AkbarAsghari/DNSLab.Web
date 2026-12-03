@@ -8,9 +8,9 @@ public class ToolApiClient(IApiClient apiClient) : IToolApiClient
 {
     const string _Prefix = "api/tool/";
 
-    public Task<Result<DnsQueryResult>> DnsQueryAsync(DnsQueryRequest request, CancellationToken cancellationToken = default)
+    public Task<Result<DnsQueryResponse>> DnsQueryAsync(DnsQueryRequest request, CancellationToken cancellationToken = default)
     {
-        return apiClient.GetAsync<DnsQueryRequest, DnsQueryResult>(
+        return apiClient.GetAsync<DnsQueryRequest, DnsQueryResponse>(
             $"{_Prefix}DnsQuery",
             request,
             new ApiRequestOptions { RequiresAuthentication = false },
@@ -20,7 +20,7 @@ public class ToolApiClient(IApiClient apiClient) : IToolApiClient
     public Task<Result<PingResponse>> PingAsync(PingRequest request, CancellationToken cancellationToken = default)
     {
         return apiClient.GetAsync<PingRequest, PingResponse>(
-            $"{_Prefix}DnsQuery",
+            $"{_Prefix}Ping",
             request,
             new ApiRequestOptions { RequiresAuthentication = false },
             cancellationToken);
@@ -29,7 +29,7 @@ public class ToolApiClient(IApiClient apiClient) : IToolApiClient
     public Task<Result<PortAvailabilityCheckerResponse>> PortAvailabilityCheckerAsync(PortAvailabilityCheckerRequest request, CancellationToken cancellationToken = default)
     {
         return apiClient.GetAsync<PortAvailabilityCheckerRequest, PortAvailabilityCheckerResponse>(
-            $"{_Prefix}DnsQuery",
+            $"{_Prefix}PortAvailabilityChecker",
             request,
             new ApiRequestOptions { RequiresAuthentication = false },
             cancellationToken);

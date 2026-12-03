@@ -1,8 +1,6 @@
 ﻿using DNSLab.Web.API.Billing;
 using DNSLab.Web.API.Billing.DTOs;
 using DNSLab.Web.Enums;
-using DNSLab.Web.Helpers;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Payment;

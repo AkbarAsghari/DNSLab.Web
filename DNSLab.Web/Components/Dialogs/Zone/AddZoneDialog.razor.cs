@@ -1,7 +1,5 @@
 ﻿using DNSLab.Web.API.Zone;
 using DNSLab.Web.API.Zone.DTOs;
-using DNSLab.Web.DTOs.Repositories.Zone;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Dialogs.Zone;

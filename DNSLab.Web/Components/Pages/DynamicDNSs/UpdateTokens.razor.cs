@@ -3,11 +3,6 @@ using DNSLab.Web.API.DNS.DDNS.DTOs;
 using DNSLab.Web.API.DNS.DDNS.Enums;
 using DNSLab.Web.Components.Dialogs;
 using DNSLab.Web.Components.Dialogs.DynamicDNSs;
-using DNSLab.Web.Components.Dialogs.Record;
-using DNSLab.Web.Components.Dialogs.Zone;
-using DNSLab.Web.DTOs.Repositories.DDNS;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 

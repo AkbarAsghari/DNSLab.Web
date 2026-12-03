@@ -18,13 +18,10 @@ using DNSLab.Web.API.Zone;
 using DNSLab.Web.Components;
 using DNSLab.Web.Exceptions;
 using DNSLab.Web.Interfaces.Providers;
-using DNSLab.Web.Interfaces.Repositories;
 using DNSLab.Web.Middlewares;
 using DNSLab.Web.Providers;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using MudBlazor.Services;
 using OpenTelemetry.Metrics;
@@ -36,9 +33,6 @@ builder.Services.AddHttpClient();
 builder.Services.AddScoped<HttpResponseExceptionHander>();
 builder.Services.AddScoped<IHttpServiceProvider, HttpServiceProvider>();
 
-//Repository
-builder.Services.AddScoped<IDNSClientRepository, DNSClientRepository>();
-builder.Services.AddScoped<IToolRepository, ToolRepository>();
 
 ////////////////API////////////////
 builder.Services.Configure<ApiClientOptions>(

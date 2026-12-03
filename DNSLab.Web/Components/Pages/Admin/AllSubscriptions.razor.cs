@@ -1,7 +1,5 @@
 ﻿using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Subscription.DTOs;
-using DNSLab.Web.DTOs.Repositories.Subscription;
-using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Admin;

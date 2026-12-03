@@ -1,4 +1,5 @@
 ﻿@attribute [Route(AllRoutes.DNSLookup)]
+@using DNSLab.Web.API.Tool.Enum
 @using DNSLab.Web.Enums
 <SeoProvider Title="DNSLookup - پرس و جوی DNS" Meta_Description="شما میتوانید DNS خود را بررسی و پرس و جو کنید و در صورت نیاز میتوانید با نیم سرور خاصی این پرس و چو را انجام دهید" />
 
@@ -16,10 +17,10 @@
                 <MudTextField T="string" Label="آدرس هاست" Class="dnslab-ltr dnslab-nano" Placeholder="dnslab.link" Variant="Variant.Outlined" @bind-Value="query" />
             </MudItem>
             <MudItem lg="2" sm="3" xs="12">
-                <MudSelect T="QueryTypeEnum" Label="نوع رکورد" Variant="Variant.Outlined" @bind-Value="_QueryType">
-                    @foreach (QueryTypeEnum item in (QueryTypeEnum[])Enum.GetValues(typeof(QueryTypeEnum)))
+                <MudSelect T="QueryTypes" Label="نوع رکورد" Variant="Variant.Outlined" @bind-Value="_QueryType">
+                    @foreach (QueryTypes item in (QueryTypes[])Enum.GetValues(typeof(QueryTypes)))
                     {
-                        <MudSelectItem T="QueryTypeEnum" Value="item">@item</MudSelectItem>
+                        <MudSelectItem T="QueryTypes" Value="item">@item</MudSelectItem>
                     }
                 </MudSelect>
             </MudItem>
@@ -30,9 +31,191 @@
 
         <BaseButton Class="my-2" EndIcon="@DNSLabIcons.Search" Variant="Variant.Filled" Color="Color.Primary" OnClick="Query">جستجو</BaseButton>
 
-        @if (!String.IsNullOrWhiteSpace(_Result))
+        @if (DnsQueryResponse is not null)
         {
-            <CodeSnippet Language="json" Code="@_Result.PrettyJson()" />
+            <MudDivider Class="my-4" />
+
+            @* Query Status *@
+            <MudStack Row="true"
+                      AlignItems="AlignItems.Center"
+                      Justify="Justify.SpaceBetween"
+                      Class="mb-4">
+
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+                    <MudIcon Icon="@Icons.Material.Filled.Dns"
+                             Color="Color.Primary"
+                             Size="Size.Large" />
+
+                    <MudText Typo="Typo.h6">
+                        نتیجه DNS Query
+                    </MudText>
+                </MudStack>
+
+                <MudChip T="string"
+                         Size="Size.Small"
+                         Variant="Variant.Filled"
+                         Color="@(DnsQueryResponse.IsSuccessful ? Color.Success : Color.Error)">
+                    <MudIcon Icon="@(DnsQueryResponse.IsSuccessful
+                                        ? Icons.Material.Filled.CheckCircle
+                                    : Icons.Material.Filled.Error)"
+                             Size="Size.Small"
+                             Class="me-1" />
+
+                    @(DnsQueryResponse.IsSuccessful ? "Successful" : "Failed")
+                </MudChip>
+            </MudStack>
+
+            @* Name Server *@
+            <MudPaper Outlined="true"
+                      Elevation="0"
+                      Class="pa-3 rounded-lg mb-4">
+
+                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                    Name Server
+                </MudText>
+
+                <MudStack Row="true"
+                          AlignItems="AlignItems.Center"
+                          Justify="Justify.SpaceBetween">
+
+                    <MudText Typo="Typo.subtitle1" Class="dnslab-ltr">
+                        @DnsQueryResponse.NameServer
+                    </MudText>
+
+                    <MudIconButton Icon="@Icons.Material.Filled.ContentCopy"
+                                   Size="Size.Small"
+                                   Color="Color.Default"
+                                   OnClick="@(() => CopyText(DnsQueryResponse.NameServer))" />
+                </MudStack>
+            </MudPaper>
+
+            @* Answer Summary *@
+            <MudGrid Class="mb-4">
+                <MudItem xs="6" sm="4">
+                    <MudPaper Outlined="true"
+                              Elevation="0"
+                              Class="pa-3 rounded-lg">
+
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">
+                            Total Answers
+                        </MudText>
+
+                        <MudText Typo="Typo.h5">
+                            @DnsQueryResponse.Answers.Count
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6" sm="4">
+                    <MudPaper Outlined="true"
+                              Elevation="0"
+                              Class="pa-3 rounded-lg">
+
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">
+                            Record Types
+                        </MudText>
+
+                        <MudText Typo="Typo.h5">
+                            @String.Join(",", DnsQueryResponse.Answers.Select(x => x.Type).Distinct())
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="12" sm="4">
+                    <MudPaper Outlined="true"
+                              Elevation="0"
+                              Class="pa-3 rounded-lg">
+
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">
+                            Query Status
+                        </MudText>
+
+                        <MudText Typo="Typo.h6"
+                                 Color="@(DnsQueryResponse.IsSuccessful ? Color.Success : Color.Error)">
+                            @(DnsQueryResponse.IsSuccessful ? "Resolved" : "Not Resolved")
+                        </MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+
+            @* DNS Answers *@
+            <MudDivider Class="my-4" />
+
+            <MudStack Row="true"
+                      AlignItems="AlignItems.Center"
+                      Justify="Justify.SpaceBetween"
+                      Class="mb-3">
+
+                <MudText Typo="Typo.subtitle1">
+                    DNS Records
+                </MudText>
+
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">
+                    @DnsQueryResponse.Answers.Count Records
+                </MudChip>
+            </MudStack>
+
+            @if (DnsQueryResponse.Answers.Count > 0)
+            {
+                <MudTable Items="DnsQueryResponse.Answers"
+                          Dense="true"
+                          Hover="true"
+                          Elevation="0"
+                          Breakpoint="Breakpoint.Sm">
+
+                    <HeaderContent>
+                        <MudTh>Name</MudTh>
+                        <MudTh>Type</MudTh>
+                        <MudTh>TTL</MudTh>
+                        <MudTh>Data</MudTh>
+                    </HeaderContent>
+
+                    <RowTemplate>
+                        <MudTd DataLabel="Name">
+                            <MudText Typo="Typo.body2" Class="dnslab-ltr">
+                                @context.Name
+                            </MudText>
+                        </MudTd>
+
+                        <MudTd DataLabel="Type">
+                            <MudChip T="string"
+                                     Size="Size.Small"
+                                     Variant="Variant.Outlined"
+                                     Color="Color.Primary">
+                                @context.Type
+                            </MudChip>
+                        </MudTd>
+
+                        <MudTd DataLabel="TTL">
+                            <MudText Typo="Typo.body2">
+                                @context.TimeToLive s
+                            </MudText>
+                        </MudTd>
+
+                        <MudTd DataLabel="Data">
+                            <CodeSnippet Language="json" Code="@context.Data!.ToString().PrettyJson()" />
+
+                        </MudTd>                        
+                    </RowTemplate>
+
+                    <NoRecordsContent>
+                        <MudText Typo="Typo.body2"
+                                 Color="Color.Secondary"
+                                 Class="pa-4">
+                            هیچ رکوردی دریافت نشد.
+                        </MudText>
+                    </NoRecordsContent>
+
+                </MudTable>
+            }
+            else
+            {
+                <MudAlert Severity="Severity.Warning"
+                          Variant="Variant.Outlined"
+                          Dense="true">
+                    هیچ DNS Record ای برای این Query دریافت نشد.
+                </MudAlert>
+            }
         }
     </MudCardContent>
 </MudCard>

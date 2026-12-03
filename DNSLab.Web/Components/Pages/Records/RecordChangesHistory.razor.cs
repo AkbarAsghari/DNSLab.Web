@@ -4,10 +4,6 @@ using DNSLab.Web.API.DNS.DTOs;
 using DNSLab.Web.API.Subscription;
 using DNSLab.Web.API.Subscription.DTOs;
 using DNSLab.Web.API.Subscription.Enums;
-using DNSLab.Web.DTOs.Repositories.Record;
-using DNSLab.Web.DTOs.Repositories.Zone;
-using DNSLab.Web.Interfaces.Repositories;
-using DNSLab.Web.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages.Records;

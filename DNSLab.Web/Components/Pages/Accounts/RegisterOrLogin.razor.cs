@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
 using DNSLab.Web.Interfaces.Providers;
-using DNSLab.Web.Interfaces.Repositories;
 using DNSLab.Web.Helpers;
 using DNSLab.Web.API.Authentication;
 using DNSLab.Web.API.Authentication.DTOs;

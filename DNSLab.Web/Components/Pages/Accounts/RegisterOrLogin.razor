@@ -14,7 +14,7 @@
                     {
                         <MudText Typo="Typo.caption">شماره موبایل خود را وارد کنید</MudText>
                         <MudTextField T="string" Placeholder="شماره موبایل" Variant="Variant.Outlined" Class="my-2 dnslab-ltr dnslab-nano" @bind-Value="_Mobile"></MudTextField>
-                        <BaseButton Color="Color.Primary" Class="mt-2" ButtonType="ButtonType.Submit" OnClick="RegisterUser" Variant="Variant.Filled" FullWidth>ارسال کد</BaseButton>
+                        <BaseButton Color="Color.Primary" Class="mt-2" ButtonType="ButtonType.Button" OnClick="RegisterUser" Variant="Variant.Filled" FullWidth>ارسال کد</BaseButton>
                     }
                     else
                     {
@@ -26,7 +26,7 @@
                             <MudButton Size="Size.Small" EndIcon="@DNSLabIcons.Edit" OnClick="ChangeMobile">ویرایش شماره موبایل</MudButton>
                             <Timer ResendOtpCallBack="ResendOtp" />
                         </MudStack>
-                        <BaseButton Color="Color.Primary" Class="mt-2" ButtonType="ButtonType.Submit" OnClick="ConfirmOtp" Variant="Variant.Filled" FullWidth>ورود به پنل کاربری</BaseButton>
+                        <BaseButton Color="Color.Primary" Class="mt-2" ButtonType="ButtonType.Button" OnClick="ConfirmOtp" Variant="Variant.Filled" FullWidth>ورود به پنل کاربری</BaseButton>
 
                     }
                     <BaseButton Href="@($"{AllRoutes.LoginWithPassword}{(String.IsNullOrEmpty(RedirectTo) ? String.Empty : $"?RedirectTo={RedirectTo}")}")" Variant="Variant.Text" FullWidth Class="mt-2">ورود با رمز عبور</BaseButton>

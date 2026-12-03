@@ -37,7 +37,6 @@ builder.Services.AddScoped<IHttpServiceProvider, HttpServiceProvider>();
 
 //Repository
 builder.Services.AddScoped<IDNSClientRepository, DNSClientRepository>();
-builder.Services.AddScoped<IStaticRepository, StaticRepository>();
 builder.Services.AddScoped<IToolRepository, ToolRepository>();
 
 ////////////////API////////////////

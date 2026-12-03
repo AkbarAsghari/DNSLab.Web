@@ -5,7 +5,7 @@ namespace DNSLab.Web.API.Dashboard;
 
 public class DashboardApiClient(IApiClient apiClient) : IDashboardApiClient
 {
-    const string _Prefix = "api/reverseproxy/";
+    const string _Prefix = "api/dashboard/";
 
     public Task<Result<int>> GetOnlineTunnelsCountAsync(CancellationToken cancellationToken = default)
     {

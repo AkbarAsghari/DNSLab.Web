@@ -1,20 +1,33 @@
-﻿using DNSLab.Web.Interfaces.Repositories;
+﻿using DNSLab.Web.API.Dashboard;
+using DNSLab.Web.Interfaces.Repositories;
 using Microsoft.AspNetCore.Components;
 
 namespace DNSLab.Web.Components.Pages;
 
 partial class Home
 {
-    [Inject] IStaticRepository _StaticRepository { get; set; }
+    [Inject] IDashboardApiClient DashboardApiClient { get; set; }
 
-    int? _AllDDNSsCount { get; set; }
+    int? _AllRecordsCount { get; set; }
     int? _AllTodayChangesCount { get; set; }
     int? _AllUsersCount { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
-        _AllDDNSsCount = await _StaticRepository.GetAllDDNSsCount();
-        _AllTodayChangesCount = await _StaticRepository.GetAllTodayChangesCount();
-        _AllUsersCount = await _StaticRepository.GetAllUsersCount();
+        var usersCountResponse = await DashboardApiClient.GetTotalUsersCountAsync();
+        if (usersCountResponse.IsSuccess)
+        {
+            _AllUsersCount = usersCountResponse.Value;
+        }
+        var todayChangesCountResponse = await DashboardApiClient.GetTodayChangesCountAsync();
+        if (todayChangesCountResponse.IsSuccess)
+        {
+            _AllTodayChangesCount = todayChangesCountResponse.Value;
+        }
+        var recordsCountResponse = await DashboardApiClient.GetTotalRecordsCountAsync();
+        if (recordsCountResponse.IsSuccess)
+        {
+            _AllRecordsCount = recordsCountResponse.Value;
+        }
     }
 }

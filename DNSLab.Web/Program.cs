@@ -4,6 +4,7 @@ using DNSLab.Web.API.Abstractions;
 using DNSLab.Web.API.Authentication;
 using DNSLab.Web.API.Billing;
 using DNSLab.Web.API.Coupon;
+using DNSLab.Web.API.Dashboard;
 using DNSLab.Web.API.DNS;
 using DNSLab.Web.API.DNS.DDNS;
 using DNSLab.Web.API.Page;
@@ -65,7 +66,7 @@ builder.Services.AddScoped<IDNSApiClient, DNSApiClient>();
 builder.Services.AddScoped<IDDNSApiClient, DDNSApiClient>();
 builder.Services.AddScoped<IReverseProxyTrafficApiClient, ReverseProxyTrafficApiClient>();
 builder.Services.AddScoped<IReverseProxyApiClient, ReverseProxyApiClient>();
-
+builder.Services.AddScoped<IDashboardApiClient, DashboardApiClient>();
 
 builder.Services.AddHttpContextAccessor();
 

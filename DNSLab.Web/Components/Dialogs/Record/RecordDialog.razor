@@ -40,6 +40,6 @@
     </DialogContent>
     <DialogActions>
         <BaseButton OnClick="Cancel">انصراف</BaseButton>
-        <BaseButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">@(Record == default ? "ایجاد رکورد" : "ویرایش")</BaseButton>
+        <BaseButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">@(Record!.RecordId == default ? "ایجاد رکورد" : "ویرایش")</BaseButton>
     </DialogActions>
 </MudDialog>

@@ -141,7 +141,7 @@ partial class UpdateTokens
 
     async Task CopyLink(TokenResponse token)
     {
-        await _JSRuntime.InvokeAsync<bool>("clipboardCopy.copyText", $"https://api.dnslab.link/DDNS/U?k={token.Key}");
+        await _JSRuntime.InvokeAsync<bool>("clipboardCopy.copyText", $"https://api.dnslab.link/api/DDNS/UpdateByKey?token={token.Key}");
     }
 
     async Task DownloadScript(Guid tokenId, ScriptType scriptType, CodeType codeType)

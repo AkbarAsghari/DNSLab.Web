@@ -52,7 +52,7 @@
         <MudText Class="mb-2">
             دستور زیر را در قسمت Source قرار دهید:
         </MudText>
-        <CodeSnippet Language="bash" Code="@($"/tool fetch url=\"https://api.dnslab.link/DDNS/U?k={_Token.Key}\"")" />
+        <CodeSnippet Language="bash" Code="@($"/tool fetch url=\"https://api.dnslab.link/api/DDNS/UpdateByKey?k={_Token.Key}\"")" />
 
         <MudAlert Icon="@DNSLabIcons.Error"
                   Dense
@@ -64,7 +64,7 @@
             در URL با مشکل مواجه شود. در این صورت از دستور زیر استفاده کنید:
         </MudAlert>
 
-        <CodeSnippet Language="bash" Code="@($"/tool fetch url=\"https://api.dnslab.link/DDNS/U/{_Token.Key}\"")" />
+        <CodeSnippet Language="bash" Code="@($"/tool fetch url=\"https://api.dnslab.link/api/DDNS/UpdateByKey/{_Token.Key}\"")" />
 
         <MudText Typo="Typo.h4" Class="my-6">۳. ساخت Scheduler</MudText>
         <MudText Class="mb-4">

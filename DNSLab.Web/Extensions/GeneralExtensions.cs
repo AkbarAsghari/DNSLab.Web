@@ -67,9 +67,15 @@ namespace DNSLab.Web.Extensions
                 WriteIndented = true
             };
 
-            var jsonElement = JsonSerializer.Deserialize<JsonElement>(unPrettyJson);
-
-            return JsonSerializer.Serialize(jsonElement, options);
+            try
+            {
+                var jsonElement = JsonSerializer.Deserialize<JsonElement>(unPrettyJson);
+                return JsonSerializer.Serialize(jsonElement, options);
+            }
+            catch 
+            {
+                return unPrettyJson;
+            }
         }
 
         static Dictionary<char, char> LettersDictionaryFaToEn = new Dictionary<char, char>() {

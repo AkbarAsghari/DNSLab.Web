@@ -44,7 +44,7 @@
         <MudText Class="mb-2">
             دستور زیر را داخل فایل قرار دهید:
         </MudText>
-        <CodeSnippet Language="bash" Code="@($"echo url=\"https://api.dnslab.link/api/DDNS/UpdateByKey?k={_Token.Key}\" | curl -k -o ~/dnslab.log -K -")" />
+        <CodeSnippet Language="bash" Code="@($"echo url=\"https://api.dnslab.link/api/DDNS/UpdateByKey?token={_Token.Key}\" | curl -k -o ~/dnslab.log -K -")" />
 
         <MudText Typo="Typo.h6" Class="my-3">قابل اجرا کردن اسکریپت</MudText>
         <MudText Class="mb-2">

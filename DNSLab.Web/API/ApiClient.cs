@@ -86,8 +86,7 @@ internal sealed class ApiClient(
 
         if (!response.IsSuccessStatusCode)
         {
-            return Result<T>.Failure(
-                await CreateErrorAsync(response, cancellationToken));
+            return await CreateErrorAsync(response, cancellationToken);
         }
 
         if (response.StatusCode is HttpStatusCode.NoContent
@@ -133,8 +132,7 @@ internal sealed class ApiClient(
 
         if (!response.IsSuccessStatusCode)
         {
-            return Result.Failure(
-                await CreateErrorAsync(response, cancellationToken));
+            return await CreateErrorAsync(response, cancellationToken);
         }
 
         if (response.StatusCode is HttpStatusCode.NoContent
@@ -182,19 +180,19 @@ internal sealed class ApiClient(
         return request;
     }
 
-    private static async Task<Error> CreateErrorAsync(
+    private static async Task<Result> CreateErrorAsync(
         HttpResponseMessage response,
         CancellationToken cancellationToken)
     {
-        var error = await response.Content.ReadFromJsonAsync<Error>(
+        var result = await response.Content.ReadFromJsonAsync<Result>(
             cancellationToken: cancellationToken);
 
-        if (error is not null)
-            return error;
+        if (result is not null)
+            return result;
 
-        return new Error(
+        return Result.Failure(new Error(
             $"HTTP_{(int)response.StatusCode}",
-            response.ReasonPhrase ?? "An unexpected API error occurred.");
+            response.ReasonPhrase ?? "An unexpected API error occurred."));
     }
 
     public Task<Result> PostAsync<TRequest>(

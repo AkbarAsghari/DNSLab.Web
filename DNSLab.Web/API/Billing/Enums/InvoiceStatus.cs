@@ -6,7 +6,5 @@ public enum InvoiceStatus
     ReadyForPayment = 2,
     ProcessingPayment = 3,
     Paid = 4,
-    PaymentFailed = 5,
-    CancelledByUser = 6,
-    PaymentExpired = 7
+    Expired = 5
 }

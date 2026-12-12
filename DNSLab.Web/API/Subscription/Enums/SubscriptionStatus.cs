@@ -2,8 +2,7 @@
 
 public enum SubscriptionStatus
 {
-    Active = 1,
-    Expired = 2,
-    CancelledByUser = 3,
-    Created = 4
+    Created = 1,
+    Active = 2,
+    Expired = 3,
 }

@@ -7,7 +7,7 @@
                 <MudTextField T="string" Class="dnslab-ltr dnslab-nano" Variant="Variant.Outlined" ReadOnly Label="دامنه" Text="@($".{Zone.Name}")" />
                 <MudTextField T="string" @bind-Value="_Name" Variant="Variant.Outlined" Placeholder="@("@")" Class="dnslab-ltr dnslab-nano" FullWidth Label="نام" />
             </MudStack>
-            <MudSelect T="RecordType" @bind-Value="_Type" Variant="Variant.Outlined" Label="نوع" Disabled="Record != default">
+            <MudSelect T="RecordType" @bind-Value="_Type" Variant="Variant.Outlined" Label="نوع" Disabled="Record!.RecordId != default">
                 @foreach (RecordType item in (IsDDNS ? DNSSettings.SupportedRecordForDDNS : DNSSettings.SupportedRecordForDomain))
                 {
                     <MudSelectItem T="RecordType" Value="item">@item</MudSelectItem>

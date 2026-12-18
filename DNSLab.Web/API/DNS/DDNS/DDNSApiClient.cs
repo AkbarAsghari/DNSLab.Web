@@ -45,6 +45,14 @@ public class DDNSApiClient(IApiClient apiClient) : IDDNSApiClient
             cancellationToken);
     }
 
+    public Task<Result<DDNSCredentialResponse>> GetDDNSCredentialAsync(CancellationToken cancellationToken = default)
+    {
+        return apiClient.GetAsync<DDNSCredentialResponse>(
+            $"{_Prefix}GetDDNSCredential",
+            new ApiRequestOptions { RequiresAuthentication = true },
+            cancellationToken);
+    }
+
     public Task<Result<List<ZoneAndRecordsResponse>>> GetTodayChangedZonesWithDDNSRecordsAsync(CancellationToken cancellationToken = default)
     {
         return apiClient.GetAsync<List<ZoneAndRecordsResponse>>(
@@ -91,6 +99,14 @@ public class DDNSApiClient(IApiClient apiClient) : IDDNSApiClient
     {
         return apiClient.GetAsync<List<ZoneAndRecordsResponse>>(
             $"{_Prefix}GetZonesAndRecords",
+            new ApiRequestOptions { RequiresAuthentication = true },
+            cancellationToken);
+    }
+
+    public Task<Result<DDNSCredentialResponse>> RevokeDDNSCredentialPasswordAsync(CancellationToken cancellationToken = default)
+    {
+        return apiClient.PutAsync<DDNSCredentialResponse>(
+            $"{_Prefix}RevokeDDNSCredentialPassword",
             new ApiRequestOptions { RequiresAuthentication = true },
             cancellationToken);
     }

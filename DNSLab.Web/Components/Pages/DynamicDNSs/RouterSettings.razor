@@ -1,11 +1,9 @@
 ﻿@attribute [Route(AllRoutes.RouterSettings)]
 @attribute [Authorize]
 <SeoProvider Title="تنظیمات مودم (روتر)" />
-
 <MudText Typo="Typo.h1" Align="Align.Center">تنظیمات مودم (روتر)</MudText>
 <MudText Class="mt-5" Align="Align.Center">با تنظیم DNS و DDNS روی مودم، می‌توانید آدرس IP متغیر اینترنت خود را به‌صورت خودکار در DNSLab به‌روزرسانی کنید.</MudText>
 <MudText Class="mb-10" Align="Align.Center">مناسب برای: D-Link، TP-Link و سایر مودم‌های دارای قابلیت DDNS</MudText>
-
 <MudPaper Class="mt-5 pa-10" Outlined>
     <MudText Typo="Typo.h4" Class="mb-4">۱. تنظیم DNS مودم</MudText>
     <MudText Class="mb-4">ابتدا وارد بخش تنظیمات DNS مودم شوید. محل این بخش در مودم‌های مختلف ممکن است متفاوت باشد.</MudText>
@@ -19,7 +17,6 @@
             <MudText Class="dnslab-ltr dnslab-nano">Interface Setup &gt; LAN</MudText>
         </MudItem>
     </MudGrid>
-
     <MudText Typo="Typo.h5" Class="my-5">مقادیر DNS</MudText>
     <MudText Class="mb-3">پس از ورود به تنظیمات DNS، مقادیر زیر را وارد نمایید:</MudText>
     <MudGrid Spacing="2">
@@ -34,7 +31,6 @@
         </MudItem>
     </MudGrid>
     <MudAlert Severity="Severity.Info" Dense ContentAlignment="HorizontalAlignment.Start" Class="mt-4">پس از ذخیره تنظیمات DNS، به بخش DDNS مودم بروید.</MudAlert>
-
     <MudText Typo="Typo.h4" Class="my-6">۲. تنظیم DDNS</MudText>
     <MudText Class="mb-4">قابلیت DDNS یا Dynamic DNS به مودم اجازه می‌دهد در صورت تغییر IP عمومی، آدرس جدید را به DNSLab اعلام کند.</MudText>
     <MudGrid Spacing="2">
@@ -47,22 +43,22 @@
             <MudText Class="dnslab-ltr dnslab-nano">Access Management &gt; DDNS</MudText>
         </MudItem>
     </MudGrid>
-
     <MudText Typo="Typo.h4" Class="my-6">۳. انتخاب هاست‌نیم</MudText>
     <MudText Class="mb-4">هاست‌نیمی را که می‌خواهید IP مودم روی آن به‌روزرسانی شود، انتخاب نمایید.</MudText>
     @if (_AllRecords != null)
     {
-        <MudSelect T="string" Label="هاست‌نیم" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-2" @bind-Value="_SelectedHostName">
-            @foreach (var item in _AllRecords.Where(x => x.Records.Any()))
-            {
-                @foreach (var record in item.Records)
+        <MudItem xs="12" md="6" lg="4">
+            <MudSelect T="string" Label="هاست‌نیم" Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-2" @bind-Value="_SelectedHostName">
+                @foreach (var item in _AllRecords.Where(x => x.Records.Any()))
                 {
-                    <MudSelectItem T="string" Value="@($"{record.Name}.{item.Zone.Name}")">@($"{record.Name}.{item.Zone.Name}")</MudSelectItem>
+                    @foreach (var record in item.Records)
+                    {
+                        <MudSelectItem T="string" Value="@($"{record.Name}.{item.Zone.Name}")">@($"{record.Name}.{item.Zone.Name}")</MudSelectItem>
+                    }
                 }
-            }
-        </MudSelect>
+            </MudSelect>
+        </MudItem>
     }
-
     @if (!string.IsNullOrEmpty(_SelectedHostName))
     {
         <MudText Typo="Typo.h4" Class="my-6">۴. اطلاعات DDNS</MudText>
@@ -77,17 +73,26 @@
                 <MudText Typo="Typo.body2" Color="Color.Secondary">Hostname</MudText>
                 <MudText Typo="Typo.h6" Class="dnslab-ltr dnslab-nano">@_SelectedHostName</MudText>
             </MudItem>
-            <MudItem xs="12" md="6">
-                <MudText Typo="Typo.body2" Color="Color.Secondary">Username</MudText>
-                <MudText>نام کاربری حساب DNSLab</MudText>
-            </MudItem>
-            <MudItem xs="12" md="6">
-                <MudText Typo="Typo.body2" Color="Color.Secondary">Password</MudText>
-                <MudText>رمز عبور حساب DNSLab</MudText>
-            </MudItem>
+            @if (_Credentional is not null)
+            {
+                <MudItem xs="12" md="6">
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">نام کاربری</MudText>
+                    <CodeSnippet Language="username" Code="@_Credentional.Username" />
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">رمز عبور</MudText>
+                    @if (@_Credentional.Password is not null)
+                    {
+                        <CodeSnippet Language="password" Code="@_Credentional.Password" />
+                        <MudAlert Severity="Severity.Info" Dense ContentAlignment="HorizontalAlignment.Start">لطفا این رمز را در جایی ذخیره کنید در بازدید بعدی از این صفحه رمز نمایش داده نخواهد شد و باید رمز جدید تولید کنید.</MudAlert>
+                    }
+                    else
+                    {
+                        <BaseButton Color="Color.Warning" Variant="Variant.Outlined" Size="Size.Small" OnClick="RevokeDDNSCredentionalPassword">ایجاد رمز عبور جدید</BaseButton>
+                    }
+                </MudItem>
+            }
         </MudGrid>
-        <MudAlert Severity="Severity.Info" Dense ContentAlignment="HorizontalAlignment.Start" Class="mt-5">برای مشاهده یا تغییر نام کاربری و رمز عبور، وارد <BaseButton Href="@AllRoutes.MyAccount" Size="Size.Small" Variant="Variant.Text" Color="Color.Primary">حساب کاربری</BaseButton> شوید.<MudText Typo="Typo.caption" Class="mt-2">توجه: این نام کاربری و رمز عبور مربوط به حساب شما در DNSLab است و برای احراز هویت سرویس DDNS استفاده می‌شود.</MudText></MudAlert>
-
         <MudText Typo="Typo.h4" Class="my-6">۵. پایان تنظیمات</MudText>
         <MudAlert Severity="Severity.Success" Dense ContentAlignment="HorizontalAlignment.Start">پس از ذخیره تنظیمات در مودم، هر زمان که IP عمومی اینترنت شما تغییر کند، مودم به‌صورت خودکار IP جدید را به DNSLab اعلام می‌کند و رکورد <strong class="dnslab-ltr dnslab-nano">@_SelectedHostName</strong> به‌روزرسانی خواهد شد.</MudAlert>
     }

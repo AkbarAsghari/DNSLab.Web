@@ -46,4 +46,12 @@ public interface IDDNSApiClient
 
     Task<Result<TokenScriptResponse>> GetTokenScriptAsync(
         TokenScriptRequest request, CancellationToken cancellationToken = default);
+
+    //Credentional
+
+    Task<Result<DDNSCredentialResponse>> GetDDNSCredentialAsync(
+        CancellationToken cancellationToken = default);
+
+    Task<Result<DDNSCredentialResponse>> RevokeDDNSCredentialPasswordAsync(
+        CancellationToken cancellationToken = default);
 }
